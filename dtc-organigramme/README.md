@@ -8,7 +8,7 @@ recherche, tableau de bord, gestion des agents et de la structure organisationne
 
 ```
 dtc-organigramme/
-├── backend/     Node.js + TypeScript + Express + SQLite (module intégré node:sqlite)
+├── backend/     Node.js + TypeScript + Express + SQLite (sql.js, pur JavaScript)
 └── frontend/    React + TypeScript + Vite + Tailwind CSS + React Flow
 ```
 
@@ -39,7 +39,7 @@ dtc-organigramme/
 ## Démarrage
 
 ### Prérequis
-Node.js ≥ 22.5 (nécessaire pour le module intégré `node:sqlite`, aucune dépendance native à compiler).
+Node.js ≥ 18. Aucune dépendance native à compiler (SQLite est fourni en pur JavaScript via `sql.js`), l'application fonctionne donc telle quelle sur n'importe quelle machine Windows/macOS/Linux disposant de Node.js.
 
 ### Backend
 
@@ -78,6 +78,14 @@ cd ../backend && npm run build && npm start
 
 Le backend sert alors automatiquement le frontend construit sur le même port
 (pas de serveur séparé nécessaire sur le réseau interne).
+
+### Distribution portable (pour un utilisateur non-technique)
+
+Une fois les deux `npm run build` ci-dessus effectués, le dossier `dtc-organigramme`
+peut être copié tel quel (avec `backend/node_modules` installé en mode production :
+`cd backend && npm ci --omit=dev`) sur un autre ordinateur disposant de Node.js.
+Double-cliquer sur `DEMARRER.bat` (Windows) ou exécuter `./demarrer.sh` (macOS/Linux)
+démarre l'application sans aucune commande à taper — voir `LISEZ-MOI.txt`.
 
 ### Données de démonstration
 

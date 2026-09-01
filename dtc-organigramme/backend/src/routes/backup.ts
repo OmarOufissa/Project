@@ -19,13 +19,13 @@ router.get('/', requireAdmin, async (_req, res) => {
 });
 
 // La confirmation avant remplacement est gérée côté interface (Règle : jamais sans confirmation explicite).
-router.post('/restaurer', requireAdmin, upload.single('fichier'), (req, res) => {
+router.post('/restaurer', requireAdmin, upload.single('fichier'), async (req, res) => {
   if (!req.file) {
     res.status(400).json({ erreur: 'Fichier de sauvegarde (.db) requis.' });
     return;
   }
   try {
-    const result = restoreFromBuffer(req.file.buffer);
+    const result = await restoreFromBuffer(req.file.buffer);
     res.json({ message: 'Base restaurée avec succès.', ...result });
   } catch (err) {
     res

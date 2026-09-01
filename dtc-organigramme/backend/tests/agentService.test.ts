@@ -12,8 +12,8 @@ import { findOrCreateDivision, findOrCreateEquipe, findOrCreateService } from '.
 
 let db: AppDatabase;
 
-beforeEach(() => {
-  db = createDb(':memory:');
+beforeEach(async () => {
+  db = await createDb(':memory:');
 });
 
 function seedHierarchie() {

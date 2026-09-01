@@ -13,8 +13,8 @@ import {
 
 let db: AppDatabase;
 
-beforeEach(() => {
-  db = createDb(':memory:');
+beforeEach(async () => {
+  db = await createDb(':memory:');
 });
 
 describe('gestion de la structure (Divisions/Services/Équipes)', () => {

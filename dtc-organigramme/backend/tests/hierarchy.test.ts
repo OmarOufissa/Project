@@ -4,8 +4,8 @@ import { findOrCreateDivision, findOrCreateEquipe, findOrCreateService, resolveH
 
 let db: AppDatabase;
 
-beforeEach(() => {
-  db = createDb(':memory:');
+beforeEach(async () => {
+  db = await createDb(':memory:');
 });
 
 describe('findOrCreate*', () => {

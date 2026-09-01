@@ -5,8 +5,8 @@ import { confirmImport, previewImport, uploadExcelFile } from '../src/services/i
 
 let db: AppDatabase;
 
-beforeEach(() => {
-  db = createDb(':memory:');
+beforeEach(async () => {
+  db = await createDb(':memory:');
 });
 
 /**

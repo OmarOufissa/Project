@@ -1,0 +1,67 @@
+========================================
+ ORGANIGRAMME DTC - Direction Transport Casablanca
+========================================
+
+DEMARRAGE
+---------
+1. Double-cliquez sur "DEMARRER.bat"
+2. Une fenetre noire s'ouvre : c'est le serveur de l'application. Attendez
+   le message "API Organigramme DTC demarree sur http://localhost:4000"
+3. Ouvrez votre navigateur (Chrome, Edge, Firefox...) et allez a l'adresse :
+
+       http://localhost:4000
+
+4. Pour arreter l'application, fermez simplement la fenetre noire.
+
+CONDITION : Node.js doit etre installe sur l'ordinateur (gratuit, une seule
+fois) : https://nodejs.org - la fenetre noire vous previendra clairement
+s'il manque.
+
+Si la fenetre noire affiche un message d'erreur et se ferme apres avoir
+appuye sur une touche : le message affiche juste avant indique la cause.
+Notez-le (ou faites une capture d'ecran) pour obtenir de l'aide.
+
+
+IMPORTER VOTRE FICHIER EXCEL REEL
+----------------------------------
+1. Dans l'application, cliquez sur "Parametres" (roue crantee, en haut a
+   droite)
+2. Connectez-vous en mode Administration avec le mot de passe : dtc-admin
+   (voir plus bas comment le changer)
+3. Cliquez sur "Import Excel" et suivez les etapes : selection du fichier,
+   verification de la correspondance des colonnes, apercu des anomalies
+   detectees, puis confirmation.
+
+Rien n'est jamais corrige ou supprime automatiquement : toute anomalie
+(matricule en double, poste vacant, information manquante...) vous est
+signalee pour que vous decidiez.
+
+
+CHANGER LE MOT DE PASSE ADMINISTRATION
+----------------------------------------
+1. Ouvrez le dossier "backend"
+2. Ouvrez le fichier "config.env" avec le Bloc-notes
+3. Remplacez "dtc-admin" par le mot de passe de votre choix, juste apres
+   ADMIN_PASSWORD=
+4. Enregistrez, puis redemarrez l'application (fermez la fenetre noire et
+   relancez DEMARRER.bat)
+
+Le meme fichier permet aussi de changer le port (PORT=4000) si jamais un
+message indique que le port 4000 est deja utilise par une autre application.
+
+
+OU SONT MES DONNEES ?
+----------------------
+Toutes les donnees sont stockees dans le fichier :
+   backend\data\data.db
+Ce fichier se cree automatiquement au premier demarrage.
+
+Pensez a utiliser regulierement le bouton "Sauvegarder la base" (page
+Parametres, mode Administration) pour telecharger une copie de securite.
+
+
+BESOIN D'AIDE ?
+----------------
+L'application fonctionne entierement sur cet ordinateur (ou sur le reseau
+interne) : aucune connexion Internet n'est necessaire une fois Node.js
+installe et l'application demarree.

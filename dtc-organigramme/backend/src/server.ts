@@ -3,7 +3,7 @@ import express from 'express';
 import fs from 'fs';
 import path from 'path';
 import { chargerConfig } from './config';
-import { getDb } from './db/connection';
+import { initSingleton } from './db/connection';
 
 import authRoutes from './routes/auth';
 import divisionsRoutes from './routes/divisions';
@@ -53,10 +53,33 @@ app.use((err: Error, _req: express.Request, res: express.Response, _next: expres
   res.status(500).json({ erreur: 'Erreur interne du serveur.' });
 });
 
-getDb(); // initialise la base et applique le schéma au démarrage
+async function demarrer() {
+  try {
+    await initSingleton(); // initialise la base et applique le schéma au démarrage
+  } catch (err) {
+    console.error("\n❌ Échec de l'initialisation de la base de données :");
+    console.error(err instanceof Error ? err.message : err);
+    process.exitCode = 1;
+    return;
+  }
 
-app.listen(PORT, () => {
-  console.log(`API Organigramme DTC démarrée sur http://localhost:${PORT}`);
-});
+  const serveur = app.listen(PORT, () => {
+    console.log(`API Organigramme DTC démarrée sur http://localhost:${PORT}`);
+  });
+
+  serveur.on('error', (err: NodeJS.ErrnoException) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(
+        `\n❌ Le port ${PORT} est déjà utilisé par une autre application.\n` +
+          "   Modifiez PORT dans backend/config.env (par exemple PORT=4001) puis relancez.\n"
+      );
+    } else {
+      console.error('\n❌ Échec du démarrage du serveur :', err.message);
+    }
+    process.exitCode = 1;
+  });
+}
+
+demarrer();
 
 export default app;

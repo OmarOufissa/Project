@@ -7,8 +7,8 @@ import { exportAgentsToExcelBuffer } from '../src/services/excelExport';
 
 let db: AppDatabase;
 
-beforeEach(() => {
-  db = createDb(':memory:');
+beforeEach(async () => {
+  db = await createDb(':memory:');
 });
 
 describe('exportAgentsToExcelBuffer', () => {
