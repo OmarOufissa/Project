@@ -1,22 +1,27 @@
-import Database from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import fs from 'fs';
 import path from 'path';
 
 const SCHEMA_PATH = path.join(__dirname, 'schema.sql');
 
-export type AppDatabase = Database.Database;
+export type AppDatabase = DatabaseSync;
 
 /**
  * Crée une nouvelle connexion SQLite et applique le schéma (idempotent).
  * Utilisé directement par les tests pour obtenir une base isolée en mémoire.
+ *
+ * Utilise le module `node:sqlite` intégré à Node.js (pas de dépendance native
+ * à compiler) afin que l'application distribuée fonctionne telle quelle sur
+ * n'importe quelle machine disposant de Node.js, sans étape d'installation.
+ * Le mode journal par défaut (et non WAL) est conservé : la sauvegarde par
+ * simple copie du fichier reste ainsi toujours cohérente.
  */
 export function createDb(filePath: string = ':memory:'): AppDatabase {
   if (filePath !== ':memory:') {
     fs.mkdirSync(path.dirname(filePath), { recursive: true });
   }
-  const db = new Database(filePath);
-  db.pragma('journal_mode = WAL');
-  db.pragma('foreign_keys = ON');
+  const db = new DatabaseSync(filePath);
+  db.exec('PRAGMA foreign_keys = ON');
   const schema = fs.readFileSync(SCHEMA_PATH, 'utf-8');
   db.exec(schema);
   return db;
@@ -52,4 +57,17 @@ export function reopenSingleton(): AppDatabase {
 
 export function resetSingleton(): void {
   closeSingleton();
+}
+
+/** Exécute `fn` dans une transaction SQLite explicite (annulée automatiquement en cas d'erreur). */
+export function runInTransaction<T>(db: AppDatabase, fn: () => T): T {
+  db.exec('BEGIN');
+  try {
+    const resultat = fn();
+    db.exec('COMMIT');
+    return resultat;
+  } catch (err) {
+    db.exec('ROLLBACK');
+    throw err;
+  }
 }

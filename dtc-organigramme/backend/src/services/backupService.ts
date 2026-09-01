@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import Database from 'better-sqlite3';
+import { DatabaseSync, backup } from 'node:sqlite';
 import { closeSingleton, getDb, reopenSingleton, resolveDbPath } from '../db/connection';
 
 const SQLITE_MAGIC = 'SQLite format 3\0';
@@ -10,7 +10,7 @@ export async function createBackupBuffer(): Promise<Buffer> {
   const db = getDb();
   const dbPath = resolveDbPath();
   const tmpPath = path.join(path.dirname(dbPath), `._backup_tmp_${Date.now()}.db`);
-  await db.backup(tmpPath);
+  await backup(db, tmpPath);
   const buffer = fs.readFileSync(tmpPath);
   fs.unlinkSync(tmpPath);
   return buffer;
@@ -30,7 +30,7 @@ function verifierFichierSqlite(filePath: string): void {
     fs.closeSync(fd);
   }
 
-  const testDb = new Database(filePath, { readonly: true });
+  const testDb = new DatabaseSync(filePath, { readOnly: true });
   try {
     const tables = testDb
       .prepare("SELECT name FROM sqlite_master WHERE type='table'")
@@ -43,8 +43,8 @@ function verifierFichierSqlite(filePath: string): void {
         `Sauvegarde invalide : tables manquantes (${manquantes.join(', ')}).`
       );
     }
-    const integrite = testDb.pragma('integrity_check') as { integrity_check: string }[];
-    if (integrite[0]?.integrity_check !== 'ok') {
+    const integrite = testDb.prepare('PRAGMA integrity_check').get() as { integrity_check: string };
+    if (integrite?.integrity_check !== 'ok') {
       throw new RestoreError('La sauvegarde ne passe pas le contrôle d’intégrité SQLite.');
     }
   } finally {

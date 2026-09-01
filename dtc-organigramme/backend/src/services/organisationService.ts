@@ -6,21 +6,21 @@ export class OrganisationError extends Error {}
 // --- Divisions ---
 
 export function listDivisions(db: AppDatabase): Division[] {
-  return db.prepare('SELECT * FROM divisions ORDER BY ordre, nom').all() as Division[];
+  return db.prepare('SELECT * FROM divisions ORDER BY ordre, nom').all() as unknown as Division[];
 }
 
 export function createDivision(db: AppDatabase, nom: string): Division {
   const nomTrim = nom.trim();
   if (!nomTrim) throw new OrganisationError('Le nom de la division est obligatoire.');
   const info = db.prepare('INSERT INTO divisions (nom) VALUES (?)').run(nomTrim);
-  return db.prepare('SELECT * FROM divisions WHERE id = ?').get(info.lastInsertRowid) as Division;
+  return db.prepare('SELECT * FROM divisions WHERE id = ?').get(info.lastInsertRowid) as unknown as Division;
 }
 
 export function renameDivision(db: AppDatabase, id: number, nom: string): Division {
   const nomTrim = nom.trim();
   if (!nomTrim) throw new OrganisationError('Le nom de la division est obligatoire.');
   db.prepare("UPDATE divisions SET nom = ?, updated_at = datetime('now') WHERE id = ?").run(nomTrim, id);
-  return db.prepare('SELECT * FROM divisions WHERE id = ?').get(id) as Division;
+  return db.prepare('SELECT * FROM divisions WHERE id = ?').get(id) as unknown as Division;
 }
 
 export function deleteDivision(db: AppDatabase, id: number): void {
@@ -44,23 +44,23 @@ export function deleteDivision(db: AppDatabase, id: number): void {
 
 export function listServices(db: AppDatabase, divisionId?: number | null): ServiceEntity[] {
   if (divisionId === undefined) {
-    return db.prepare('SELECT * FROM services ORDER BY ordre, nom').all() as ServiceEntity[];
+    return db.prepare('SELECT * FROM services ORDER BY ordre, nom').all() as unknown as ServiceEntity[];
   }
   if (divisionId === null) {
     return db
       .prepare('SELECT * FROM services WHERE division_id IS NULL ORDER BY ordre, nom')
-      .all() as ServiceEntity[];
+      .all() as unknown as ServiceEntity[];
   }
   return db
     .prepare('SELECT * FROM services WHERE division_id = ? ORDER BY ordre, nom')
-    .all(divisionId) as ServiceEntity[];
+    .all(divisionId) as unknown as ServiceEntity[];
 }
 
 export function createService(db: AppDatabase, nom: string, divisionId: number | null): ServiceEntity {
   const nomTrim = nom.trim();
   if (!nomTrim) throw new OrganisationError('Le nom du service est obligatoire.');
   const info = db.prepare('INSERT INTO services (nom, division_id) VALUES (?, ?)').run(nomTrim, divisionId);
-  return db.prepare('SELECT * FROM services WHERE id = ?').get(info.lastInsertRowid) as ServiceEntity;
+  return db.prepare('SELECT * FROM services WHERE id = ?').get(info.lastInsertRowid) as unknown as ServiceEntity;
 }
 
 export function updateService(
@@ -74,7 +74,7 @@ export function updateService(
   db.prepare(
     "UPDATE services SET nom = ?, division_id = ?, updated_at = datetime('now') WHERE id = ?"
   ).run(nomTrim, divisionId, id);
-  return db.prepare('SELECT * FROM services WHERE id = ?').get(id) as ServiceEntity;
+  return db.prepare('SELECT * FROM services WHERE id = ?').get(id) as unknown as ServiceEntity;
 }
 
 export function deleteService(db: AppDatabase, id: number): void {
@@ -98,16 +98,16 @@ export function deleteService(db: AppDatabase, id: number): void {
 
 export function listEquipes(db: AppDatabase, serviceId?: number): Equipe[] {
   if (serviceId === undefined) {
-    return db.prepare('SELECT * FROM equipes ORDER BY ordre, nom').all() as Equipe[];
+    return db.prepare('SELECT * FROM equipes ORDER BY ordre, nom').all() as unknown as Equipe[];
   }
-  return db.prepare('SELECT * FROM equipes WHERE service_id = ? ORDER BY ordre, nom').all(serviceId) as Equipe[];
+  return db.prepare('SELECT * FROM equipes WHERE service_id = ? ORDER BY ordre, nom').all(serviceId) as unknown as Equipe[];
 }
 
 export function createEquipe(db: AppDatabase, nom: string, serviceId: number): Equipe {
   const nomTrim = nom.trim();
   if (!nomTrim) throw new OrganisationError("Le nom de l'équipe est obligatoire.");
   const info = db.prepare('INSERT INTO equipes (nom, service_id) VALUES (?, ?)').run(nomTrim, serviceId);
-  return db.prepare('SELECT * FROM equipes WHERE id = ?').get(info.lastInsertRowid) as Equipe;
+  return db.prepare('SELECT * FROM equipes WHERE id = ?').get(info.lastInsertRowid) as unknown as Equipe;
 }
 
 export function updateEquipe(db: AppDatabase, id: number, nom: string, serviceId: number): Equipe {
@@ -116,7 +116,7 @@ export function updateEquipe(db: AppDatabase, id: number, nom: string, serviceId
   db.prepare(
     "UPDATE equipes SET nom = ?, service_id = ?, updated_at = datetime('now') WHERE id = ?"
   ).run(nomTrim, serviceId, id);
-  return db.prepare('SELECT * FROM equipes WHERE id = ?').get(id) as Equipe;
+  return db.prepare('SELECT * FROM equipes WHERE id = ?').get(id) as unknown as Equipe;
 }
 
 export function deleteEquipe(db: AppDatabase, id: number): void {

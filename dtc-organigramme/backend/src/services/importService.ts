@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { AppDatabase } from '../db/connection';
+import { AppDatabase, runInTransaction } from '../db/connection';
 import {
   ColumnMapping,
   ImportConfirmResult,
@@ -94,7 +94,7 @@ export function confirmImport(
   const countServices = (db.prepare('SELECT COUNT(*) AS n FROM services').get() as { n: number }).n;
   const countEquipes = (db.prepare('SELECT COUNT(*) AS n FROM equipes').get() as { n: number }).n;
 
-  const transaction = db.transaction(() => {
+  runInTransaction(db, () => {
     for (const r of aImporter) {
       const division = r.division ? findOrCreateDivision(db, r.division) : null;
       const service = r.service ? findOrCreateService(db, r.service, division ? division.id : null) : null;
@@ -118,7 +118,6 @@ export function confirmImport(
       agentsImportes++;
     }
   });
-  transaction();
 
   divisionsCreees =
     (db.prepare('SELECT COUNT(*) AS n FROM divisions').get() as { n: number }).n - countDivisions;

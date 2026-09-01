@@ -13,7 +13,7 @@ export async function exportAgentsToExcelBuffer(db: AppDatabase, inclureInactifs
     ${inclureInactifs ? '' : 'WHERE a.actif = 1'}
     ORDER BY d.ordre, d.nom, s.ordre, s.nom, e.ordre, e.nom, a.nom
   `;
-  const agents = db.prepare(sql).all() as AgentDetaille[];
+  const agents = db.prepare(sql).all() as unknown as AgentDetaille[];
 
   const workbook = new ExcelJS.Workbook();
   const sheet = workbook.addWorksheet('AFFECTATION_NOMINATIVE');

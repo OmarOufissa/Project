@@ -8,7 +8,7 @@ recherche, tableau de bord, gestion des agents et de la structure organisationne
 
 ```
 dtc-organigramme/
-├── backend/     Node.js + TypeScript + Express + SQLite (better-sqlite3)
+├── backend/     Node.js + TypeScript + Express + SQLite (module intégré node:sqlite)
 └── frontend/    React + TypeScript + Vite + Tailwind CSS + React Flow
 ```
 
@@ -39,7 +39,7 @@ dtc-organigramme/
 ## Démarrage
 
 ### Prérequis
-Node.js ≥ 20.
+Node.js ≥ 22.5 (nécessaire pour le module intégré `node:sqlite`, aucune dépendance native à compiler).
 
 ### Backend
 

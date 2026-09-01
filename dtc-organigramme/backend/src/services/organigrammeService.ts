@@ -57,10 +57,10 @@ function versNoeudAgent(a: AgentDetaille): NoeudAgent {
 export function buildOrganigramme(db: AppDatabase): OrganigrammeComplet {
   const agents = db
     .prepare('SELECT * FROM agents WHERE actif = 1')
-    .all() as AgentDetaille[];
-  const divisions = db.prepare('SELECT * FROM divisions ORDER BY ordre, nom').all() as Division[];
-  const services = db.prepare('SELECT * FROM services ORDER BY ordre, nom').all() as ServiceEntity[];
-  const equipes = db.prepare('SELECT * FROM equipes ORDER BY ordre, nom').all() as Equipe[];
+    .all() as unknown as AgentDetaille[];
+  const divisions = db.prepare('SELECT * FROM divisions ORDER BY ordre, nom').all() as unknown as Division[];
+  const services = db.prepare('SELECT * FROM services ORDER BY ordre, nom').all() as unknown as ServiceEntity[];
+  const equipes = db.prepare('SELECT * FROM equipes ORDER BY ordre, nom').all() as unknown as Equipe[];
 
   const agentsParEquipe = new Map<number, NoeudAgent[]>();
   const agentsParServiceDirect = new Map<number, NoeudAgent[]>();

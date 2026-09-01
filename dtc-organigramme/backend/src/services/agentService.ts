@@ -21,7 +21,7 @@ const SELECT_AGENT_DETAILLE = `
 
 export function listAgents(db: AppDatabase, filters: AgentFilters = {}): AgentDetaille[] {
   const clauses: string[] = [];
-  const params: unknown[] = [];
+  const params: (string | number)[] = [];
 
   if (!filters.inclureInactifs) clauses.push('a.actif = 1');
   if (filters.divisionId) {
@@ -52,11 +52,11 @@ export function listAgents(db: AppDatabase, filters: AgentFilters = {}): AgentDe
 
   const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
   const sql = `${SELECT_AGENT_DETAILLE} ${where} ORDER BY a.nom, a.prenom`;
-  return db.prepare(sql).all(...params) as AgentDetaille[];
+  return db.prepare(sql).all(...params) as unknown as AgentDetaille[];
 }
 
 export function getAgentById(db: AppDatabase, id: number): AgentDetaille | undefined {
-  return db.prepare(`${SELECT_AGENT_DETAILLE} WHERE a.id = ?`).get(id) as AgentDetaille | undefined;
+  return db.prepare(`${SELECT_AGENT_DETAILLE} WHERE a.id = ?`).get(id) as unknown as AgentDetaille | undefined;
 }
 
 /** Un matricule doit être unique parmi les agents actifs (hors création manuelle d'un poste vacant sans matricule). */

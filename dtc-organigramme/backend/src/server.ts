@@ -2,6 +2,7 @@ import cors from 'cors';
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
+import { chargerConfig } from './config';
 import { getDb } from './db/connection';
 
 import authRoutes from './routes/auth';
@@ -14,6 +15,8 @@ import dashboardRoutes from './routes/dashboard';
 import importExcelRoutes from './routes/importExcel';
 import exportExcelRoutes from './routes/exportExcel';
 import backupRoutes from './routes/backup';
+
+chargerConfig(); // lit backend/config.env avant toute utilisation de process.env
 
 const app = express();
 const PORT = Number(process.env.PORT) || 4000;
